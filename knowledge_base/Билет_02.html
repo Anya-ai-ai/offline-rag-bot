@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ответ на Билет №2 — МДК.01.02</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.7;
+            font-size: 16px;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .ticket-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .ticket-header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        
+        .ticket-header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        .ticket-header .meta {
+            margin-top: 15px;
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 1.6em;
+            margin: 30px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        h3 {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin: 25px 0 12px 0;
+        }
+        
+        h4 {
+            color: #555;
+            font-size: 1.1em;
+            margin: 20px 0 10px 0;
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        
+        .question-block {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .question-block .q-number {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        
+        .answer {
+            margin: 15px 0;
+        }
+        
+        .answer p {
+            margin-bottom: 12px;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.95em;
+            line-height: 1.5;
+            border-left: 5px solid #667eea;
+        }
+        
+        .code-block .comment { color: #75715e; font-style: italic; }
+        .code-block .keyword { color: #f92672; font-weight: bold; }
+        .code-block .string { color: #e6db74; }
+        .code-block .function { color: #66d9ef; }
+        .code-block .number { color: #ae81ff; }
+        .code-block .builtin { color: #66d9ef; }
+        
+        .example-box {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        
+        .example-box strong {
+            color: #0d47a1;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            color: #856404;
+        }
+        
+        .warning-box strong {
+            color: #856404;
+        }
+        
+        .success-box {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            color: #155724;
+        }
+        
+        .error-box {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            color: #721c24;
+        }
+        
+        .error-box strong {
+            color: #721c24;
+        }
+        
+        .analogy {
+            background: #fff8e1;
+            border: 2px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            font-style: italic;
+        }
+        
+        .analogy .emoji {
+            font-size: 1.5em;
+            font-style: normal;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            border: 2px solid #dee2e6;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        tr:hover {
+            background: #e9ecef;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        code {
+            background: #f1f3f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.95em;
+            color: #c7254e;
+        }
+        
+        .code-block code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+        
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: background 0.3s;
+        }
+        
+        .print-button:hover {
+            background: #764ba2;
+        }
+        
+        .section-divider {
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            margin: 40px 0;
+            border-radius: 2px;
+        }
+        
+        .conclusion {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+        
+        .conclusion h3 {
+            color: white;
+            margin-top: 0;
+        }
+        
+        .conclusion p {
+            margin-bottom: 12px;
+        }
+        
+        .comparison-table {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .comparison-card {
+            flex: 1;
+            min-width: 280px;
+            background: #f8f9fa;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        .comparison-card h4 {
+            background: #667eea;
+            color: white;
+            border: none;
+            margin-top: 0;
+        }
+        
+        .method-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin: 3px;
+            font-family: monospace;
+        }
+        
+        .method-get { background: #d4edda; color: #155724; }
+        .method-post { background: #cce5ff; color: #004085; }
+        .method-put { background: #fff3cd; color: #856404; }
+        .method-delete { background: #f8d7da; color: #721c24; }
+        .method-patch { background: #e2d5f1; color: #4a148c; }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            
+            .print-button {
+                display: none;
+            }
+            
+            .ticket-header {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .code-block {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            h2, h3 {
+                page-break-after: avoid;
+            }
+            
+            .code-block, table {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button" onclick="window.print()">🖨️ Распечатать / Сохранить PDF</button>
+    
+    <div class="container">
+        <!-- Заголовок билета -->
+        <div class="ticket-header">
+            <h1>📝 ПОДРОБНЫЙ ОТВЕТ НА БИЛЕТ №2</h1>
+            <div class="subtitle">МДК.01.02 «Разработка мобильных приложений с поддержкой искусственного интеллекта»</div>
+            <div class="meta">Группа ИН-508 | Специальность «Информационные системы и программирование»</div>
+        </div>
+
+        <!-- ТЕОРЕТИЧЕСКИЙ ВОПРОС №1 -->
+        <h2>📖 ТЕОРЕТИЧЕСКИЙ ВОПРОС №1</h2>
+        <div class="question-block">
+            <div class="q-number">Вопрос:</div>
+            Что такое функция в Python? Чем функция отличается от метода класса?
+        </div>
+
+        <div class="answer">
+            <h3>📌 Что такое функция в Python</h3>
+            <p><strong>Функция</strong> — это именованный блок кода, который выполняет определённую задачу и может быть вызван многократно из разных мест программы. Функции помогают <strong>избежать повторения кода</strong> (принцип DRY — Don't Repeat Yourself) и разбить сложную программу на маленькие понятные части.</p>
+
+            <h4>🔧 Синтаксис функции</h4>
+            <div class="code-block">
+<span class="keyword">def</span> <span class="function">имя_функции</span>(параметр1, параметр2):
+    <span class="string">"""Это документация функции (docstring)"""</span>
+    <span class="comment"># Тело функции — код, который выполняется</span>
+    результат = параметр1 + параметр2
+    <span class="keyword">return</span> результат  <span class="comment"># return возвращает значение</span>
+            </div>
+
+            <h4>🔑 Ключевые особенности функции:</h4>
+            <ul>
+                <li>Объявляется через ключевое слово <code>def</code></li>
+                <li>Имеет <strong>имя</strong>, по которому её вызывают</li>
+                <li>Может принимать <strong>параметры</strong> (входные данные)</li>
+                <li>Может <strong>возвращать результат</strong> через <code>return</code></li>
+                <li><strong>Независима</strong> — существует сама по себе, не привязана к объектам</li>
+                <li>Вызывается по имени: <code>результат = имя_функции(10, 20)</code></li>
+            </ul>
+
+            <h3> Что такое метод класса</h3>
+            <p><strong>Метод класса</strong> — это функция, которая <strong>определена внутри класса</strong> и работает с данными конкретного объекта этого класса. Главное отличие: метод всегда получает <strong>ссылку на объект</strong> (параметр <code>self</code>) как первый аргумент.</p>
+
+            <div class="code-block">
+<span class="keyword">class</span> <span class="function">Student</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, name, age):
+        self.name = name   <span class="comment"># self ссылается на конкретный объект</span>
+        self.age = age
+    
+    <span class="keyword">def</span> <span class="function">greet</span>(self):   <span class="comment"># Это метод класса</span>
+        <span class="keyword">return</span> f<span class="string">"Привет, я {self.name}, мне {self.age} лет"</span>
+            </div>
+
+            <h3>⚖️ Сравнение: функция vs метод класса</h3>
+            
+            <div class="comparison-table">
+                <div class="comparison-card">
+                    <h4>🔹 Функция</h4>
+                    <ul>
+                        <li>Определена <strong>вне класса</strong></li>
+                        <li>Вызывается <strong>по имени</strong>: <code>func(1, 2)</code></li>
+                        <li>Не имеет доступа к <code>self</code></li>
+                        <li>Работает с переданными параметрами</li>
+                        <li>Пример: <code>len()</code>, <code>print()</code>, <code>calculate()</code></li>
+                    </ul>
+                </div>
+                <div class="comparison-card">
+                    <h4>🔸 Метод класса</h4>
+                    <ul>
+                        <li>Определён <strong>внутри класса</strong></li>
+                        <li>Вызывается <strong>через объект</strong>: <code>obj.method()</code></li>
+                        <li>Первый параметр — <code>self</code> (ссылка на объект)</li>
+                        <li>Может менять состояние объекта</li>
+                        <li>Пример: <code>student.greet()</code>, <code>list.append()</code></li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>🌍 Аналогия из жизни</h3>
+            <div class="analogy">
+                <span class="emoji">🏭</span> <strong>Функция</strong> — это как <strong>общественный калькулятор</strong> в библиотеке. Любой может подойти, ввести числа и получить результат. Калькулятор не «помнит» вас и не имеет с вами связи.<br><br>
+                <span class="emoji">👤</span> <strong>Метод класса</strong> — это как <strong>личная привычка конкретного человека</strong>. Например, «Иван здоровается». Метод <code>greet()</code> принадлежит именно Ивану (объекту), и когда он здоровается, он использует своё имя (данные объекта через <code>self</code>).
+            </div>
+
+            <h3> Пример в коде</h3>
+            <div class="code-block">
+<span class="comment"># ФУНКЦИЯ — независимая</span>
+<span class="keyword">def</span> <span class="function">add</span>(a, b):
+    <span class="keyword">return</span> a + b
+
+результат = add(<span class="number">5</span>, <span class="number">3</span>)  <span class="comment"># Вызов: 8</span>
+
+<span class="comment"># МЕТОД КЛАССА — привязан к объекту</span>
+<span class="keyword">class</span> <span class="function">Calculator</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self):
+        self.history = []  <span class="comment"># Состояние объекта</span>
+    
+    <span class="keyword">def</span> <span class="function">add</span>(self, a, b):  <span class="comment"># self — ссылка на объект</span>
+        result = a + b
+        self.history.append(result)  <span class="comment"># Меняем состояние объекта!</span>
+        <span class="keyword">return</span> result
+
+calc = Calculator()  <span class="comment"># Создаём объект</span>
+результат = calc.add(<span class="number">5</span>, <span class="number">3</span>)  <span class="comment"># Вызов через объект</span>
+            </div>
+
+            <div class="success-box">
+                <strong>✅ Главное отличие:</strong> функция — это самостоятельный инструмент, а метод — это действие, которое объект может выполнить над <strong>самим собой</strong> (своими данными).
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ТЕОРЕТИЧЕСКИЙ ВОПРОС №2 -->
+        <h2>📖 ТЕОРЕТИЧЕСКИЙ ВОПРОС №2</h2>
+        <div class="question-block">
+            <div class="q-number">Вопрос:</div>
+            Что такое REST API? Какие HTTP-методы вы знаете и для чего они используются?
+        </div>
+
+        <div class="answer">
+            <h3>📌 Что такое REST API</h3>
+            <p><strong>REST</strong> (Representational State Transfer — «передача репрезентативного состояния») — это <strong>архитектурный стиль</strong> (набор правил) для построения API. REST API — это способ общения между программами через интернет по протоколу HTTP, где:</p>
+            
+            <ul>
+                <li>Каждый <strong>ресурс</strong> (пользователь, сообщение, товар) имеет свой <strong>URL</strong> (адрес)</li>
+                <li>Операции выполняются через <strong>HTTP-методы</strong> (GET, POST и т.д.)</li>
+                <li>Данные передаются обычно в формате <strong>JSON</strong></li>
+                <li>Сервер <strong>не хранит состояние</strong> клиента между запросами (stateless)</li>
+            </ul>
+
+            <h3>🌍 Аналогия из жизни</h3>
+            <div class="analogy">
+                <span class="emoji"></span> Представьте банк с окошками:<br><br>
+                • <strong>URL</strong> — это номер конкретного счёта (например, «счёт №12345»)<br>
+                • <strong>HTTP-метод</strong> — это тип операции, которую вы просите кассира сделать:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;— «Покажите баланс» (GET)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;— «Откройте новый счёт» (POST)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;— «Измените адрес» (PUT)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;— «Закройте счёт» (DELETE)<br><br>
+                Кассир (сервер) <strong>не запоминает</strong> вас между визитами — каждый раз вы должны снова представиться (API-ключ). Это и есть <strong>stateless</strong>.
+            </div>
+
+            <h3> Основные HTTP-методы</h3>
+            
+            <table>
+                <tr>
+                    <th>Метод</th>
+                    <th>Назначение</th>
+                    <th>Аналогия</th>
+                    <th>Пример из Telegram-бота</th>
+                </tr>
+                <tr>
+                    <td><span class="method-badge method-get">GET</span></td>
+                    <td><strong>Получить</strong> данные (только чтение, не меняет ничего на сервере)</td>
+                    <td>«Покажи мне...»</td>
+                    <td>Бот получает список новых сообщений от Telegram</td>
+                </tr>
+                <tr>
+                    <td><span class="method-badge method-post">POST</span></td>
+                    <td><strong>Создать</strong> новый ресурс (отправить данные)</td>
+                    <td>«Создай новый...»</td>
+                    <td>Бот отправляет сообщение пользователю или запрос к YandexGPT</td>
+                </tr>
+                <tr>
+                    <td><span class="method-badge method-put">PUT</span></td>
+                    <td><strong>Полностью обновить</strong> существующий ресурс</td>
+                    <td>«Замени целиком...»</td>
+                    <td>Обновить профиль пользователя целиком</td>
+                </tr>
+                <tr>
+                    <td><span class="method-badge method-patch">PATCH</span></td>
+                    <td><strong>Частично обновить</strong> ресурс (изменить одно поле)</td>
+                    <td>«Измени только...»</td>
+                    <td>Обновить только имя пользователя, не трогая остальные поля</td>
+                </tr>
+                <tr>
+                    <td><span class="method-badge method-delete">DELETE</span></td>
+                    <td><strong>Удалить</strong> ресурс</td>
+                    <td>«Удали...»</td>
+                    <td>Удалить сообщение из истории чата</td>
+                </tr>
+            </table>
+
+            <h4>🔍 Дополнительные методы (для общего развития):</h4>
+            <ul>
+                <li><code>HEAD</code> — как GET, но возвращает только заголовки (без тела). Используется для проверки, существует ли ресурс.</li>
+                <li><code>OPTIONS</code> — спрашивает сервер, какие методы разрешены для данного ресурса.</li>
+            </ul>
+
+            <h3>📡 Как это работает в вашем Telegram-боте</h3>
+            
+            <div class="code-block">
+<span class="comment"># Когда бот спрашивает Telegram о новых сообщениях:</span>
+GET https://api.telegram.org/bot<TOKEN>/getUpdates
+
+<span class="comment"># Когда бот отправляет ответ пользователю:</span>
+POST https://api.telegram.org/bot<TOKEN>/sendMessage
+{
+  "chat_id": 123456,
+  "text": "Привет!"
+}
+
+<span class="comment"># Когда бот обращается к YandexGPT:</span>
+POST https://llm.api.cloud.yandex.net/foundation_models/v1/chat/completion
+{
+  "model": "yandexgpt-lite",
+  "messages": [{"role": "user", "content": "Что такое API?"}]
+}
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Важно помнить:</strong>
+                <ul>
+                    <li><code>GET</code>-запросы <strong>не должны ничего менять</strong> на сервере (только чтение)</li>
+                    <li><code>POST</code> создаёт <strong>новый</strong> ресурс, <code>PUT</code> — <strong>заменяет</strong> существующий целиком</li>
+                    <li>REST — это <strong>не протокол</strong>, а <strong>стиль</strong>. Протокол — HTTP, а REST — правила его использования</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ПРАКТИЧЕСКОЕ ЗАДАНИЕ -->
+        <h2>💻 ПРАКТИЧЕСКОЕ ЗАДАНИЕ</h2>
+        <div class="question-block">
+            <div class="q-number">Задание:</div>
+            <strong>Среда выполнения:</strong> Google Colab<br><br>
+            Напишите функцию <code>calculate(a, b, operation)</code>, которая принимает два числа и строку операции (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>) и возвращает результат. Обработайте деление на ноль (верните строку «Ошибка: деление на ноль»).
+        </div>
+
+        <div class="answer">
+            <h3>✅ Готовый код</h3>
+            <div class="code-block">
+<span class="comment"># Функция-калькулятор с обработкой деления на ноль</span>
+
+<span class="keyword">def</span> <span class="function">calculate</span>(a, b, operation):
+    <span class="string">"""
+    Функция выполняет арифметическую операцию над двумя числами.
+    
+    Параметры:
+        a (int/float): первое число
+        b (int/float): второе число
+        operation (str): операция ('+', '-', '*', '/')
+    
+    Возвращает:
+        Результат вычисления или строку с ошибкой
+    """</span>
+    
+    <span class="comment"># Проверяем деление на ноль ПЕРВЫМ — это критичная ошибка</span>
+    <span class="keyword">if</span> operation == <span class="string">'/'</span> <span class="keyword">and</span> b == <span class="number">0</span>:
+        <span class="keyword">return</span> <span class="string">"Ошибка: деление на ноль"</span>
+    
+    <span class="comment"># Каскадная проверка операции</span>
+    <span class="keyword">if</span> operation == <span class="string">'+'</span>:
+        <span class="keyword">return</span> a + b
+    <span class="keyword">elif</span> operation == <span class="string">'-'</span>:
+        <span class="keyword">return</span> a - b
+    <span class="keyword">elif</span> operation == <span class="string">'*'</span>:
+        <span class="keyword">return</span> a * b
+    <span class="keyword">elif</span> operation == <span class="string">'/'</span>:
+        <span class="keyword">return</span> a / b
+    <span class="keyword">else</span>:
+        <span class="comment"># Если передана неизвестная операция</span>
+        <span class="keyword">return</span> <span class="string">"Ошибка: неизвестная операция"</span>
+
+
+<span class="comment"># ===== ТЕСТЫ: проверяем работу функции =====</span>
+
+<span class="comment"># Тест 1: сложение</span>
+result1 = calculate(<span class="number">10</span>, <span class="number">5</span>, <span class="string">'+'</span>)
+<span class="builtin">print</span>(f<span class="string">"10 + 5 = {result1}"</span>)
+
+<span class="comment"># Тест 2: вычитание</span>
+result2 = calculate(<span class="number">10</span>, <span class="number">5</span>, <span class="string">'-'</span>)
+<span class="builtin">print</span>(f<span class="string">"10 - 5 = {result2}"</span>)
+
+<span class="comment"># Тест 3: умножение</span>
+result3 = calculate(<span class="number">10</span>, <span class="number">5</span>, <span class="string">'*'</span>)
+<span class="builtin">print</span>(f<span class="string">"10 * 5 = {result3}"</span>)
+
+<span class="comment"># Тест 4: деление (обычное)</span>
+result4 = calculate(<span class="number">10</span>, <span class="number">5</span>, <span class="string">'/'</span>)
+<span class="builtin">print</span>(f<span class="string">"10 / 5 = {result4}"</span>)
+
+<span class="comment"># Тест 5: деление на ноль (главный тест!)</span>
+result5 = calculate(<span class="number">10</span>, <span class="number">0</span>, <span class="string">'/'</span>)
+<span class="builtin">print</span>(f<span class="string">"10 / 0 = {result5}"</span>)
+
+<span class="comment"># Тест 6: неизвестная операция</span>
+result6 = calculate(<span class="number">10</span>, <span class="number">5</span>, <span class="string">'^'</span>)
+<span class="builtin">print</span>(f<span class="string">"10 ^ 5 = {result6}"</span>)
+            </div>
+
+            <h3>🧪 Ожидаемый вывод программы</h3>
+            <div class="code-block" style="background: #1a1a2e;">
+10 + 5 = 15
+10 - 5 = 5
+10 * 5 = 50
+10 / 5 = 2.0
+10 / 0 = Ошибка: деление на ноль
+10 ^ 5 = Ошибка: неизвестная операция
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ПОСТРОЧНЫЙ РАЗБОР -->
+        <h2>🔍 ПОСТРОЧНЫЙ РАЗБОР КОДА</h2>
+
+        <div class="answer">
+            <h4>📍 Строка 3: <code>def calculate(a, b, operation):</code></h4>
+            <ul>
+                <li><code>def</code> — ключевое слово для объявления функции (от <em>define</em> — «определить»)</li>
+                <li><code>calculate</code> — имя функции (лучше называть глаголом, описывающим действие)</li>
+                <li><code>(a, b, operation)</code> — <strong>три параметра</strong>: два числа и строка с операцией</li>
+                <li><code>:</code> в конце — обязательно! Без него Python выдаст синтаксическую ошибку</li>
+            </ul>
+
+            <h4>📍 Строки 4-13: Docstring (документация)</h4>
+            <ul>
+                <li>Строка в тройных кавычках <code>"""..."""</code> сразу после <code>def</code> — это <strong>docstring</strong></li>
+                <li>Описывает, что делает функция, какие параметры принимает и что возвращает</li>
+                <li>Не обязательна, но <strong>хорошая практика</strong> — помогает другим (и вам через месяц) понять код</li>
+                <li>Доступна через <code>calculate.__doc__</code> или функцию <code>help(calculate)</code></li>
+            </ul>
+
+            <h4>📍 Строки 15-16: Проверка деления на ноль</h4>
+            <div class="code-block">
+<span class="keyword">if</span> operation == <span class="string">'/'</span> <span class="keyword">and</span> b == <span class="number">0</span>:
+    <span class="keyword">return</span> <span class="string">"Ошибка: деление на ноль"</span>
+            </div>
+            <ul>
+                <li>Эта проверка стоит <strong>ПЕРЕД</strong> основным каскадом — потому что деление на ноль критично</li>
+                <li>Оператор <code>and</code> означает «и»: оба условия должны быть истинны одновременно</li>
+                <li>Если операция — деление <strong>И</strong> второе число равно нулю → сразу возвращаем ошибку</li>
+                <li><code>return</code> — не только возвращает значение, но и <strong>немедленно завершает</strong> функцию</li>
+            </ul>
+
+            <div class="warning-box">
+                <strong>️ Почему нельзя просто сделать <code>a / b</code> и поймать исключение?</strong><br>
+                Можно! Это даже более «питонично» (EAFP — Easier to Ask Forgiveness than Permission). Но в учебном задании явно просят обработать через <code>if</code>, чтобы показать понимание логики.
+            </div>
+
+            <h4>📍 Строки 18-26: Каскад if/elif для операций</h4>
+            <ul>
+                <li>Проверяем значение параметра <code>operation</code> по очереди</li>
+                <li>Каждая ветка делает <code>return</code> — функция сразу завершается после нахождения нужной операции</li>
+                <li>Порядок проверок <strong>не важен</strong> (в отличие от билета №1), потому что условия не пересекаются</li>
+            </ul>
+
+            <h4>📍 Строки 27-29: else — обработка неизвестной операции</h4>
+            <ul>
+                <li>Если пользователь передал что-то кроме <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> (например, <code>^</code> или <code>hello</code>)</li>
+                <li>Возвращаем понятное сообщение об ошибке</li>
+                <li>Это <strong>защита от некорректного ввода</strong> — важный принцип надёжного кода</li>
+            </ul>
+
+            <h4>📍 Строки 32-47: Тесты функции</h4>
+            <ul>
+                <li>Вызываем функцию с разными параметрами и сохраняем результат в переменные</li>
+                <li>Используем <strong>f-строки</strong> (<code>f"..."</code>) для удобной вставки значений переменных в текст</li>
+                <li>Тест 5 — <strong>самый важный</strong>: проверяем, что деление на ноль не ломает программу</li>
+            </ul>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- АЛЬТЕРНАТИВНЫЙ ВАРИАНТ С TRY/EXCEPT -->
+        <h2> АЛЬТЕРНАТИВНЫЙ ВАРИАНТ (через try/except)</h2>
+        
+        <p>В Python есть идиоматичный способ обработки ошибок — через <strong>исключения</strong>. Вот как могла бы выглядеть функция в «взрослом» коде:</p>
+
+        <div class="code-block">
+<span class="keyword">def</span> <span class="function">calculate_pythonic</span>(a, b, operation):
+    <span class="string">"""Более питоничный вариант с обработкой исключений"""</span>
+    <span class="keyword">try</span>:
+        <span class="keyword">if</span> operation == <span class="string">'+'</span>:
+            <span class="keyword">return</span> a + b
+        <span class="keyword">elif</span> operation == <span class="string">'-'</span>:
+            <span class="keyword">return</span> a - b
+        <span class="keyword">elif</span> operation == <span class="string">'*'</span>:
+            <span class="keyword">return</span> a * b
+        <span class="keyword">elif</span> operation == <span class="string">'/'</span>:
+            <span class="keyword">return</span> a / b
+        <span class="keyword">else</span>:
+            <span class="keyword">return</span> <span class="string">"Ошибка: неизвестная операция"</span>
+    <span class="keyword">except</span> ZeroDivisionError:
+        <span class="comment"># Ловим конкретно деление на ноль</span>
+        <span class="keyword">return</span> <span class="string">"Ошибка: деление на ноль"</span>
+    <span class="keyword">except</span> Exception <span class="keyword">as</span> e:
+        <span class="comment"># Ловим любые другие ошибки</span>
+        <span class="keyword">return</span> f<span class="string">"Произошла ошибка: {e}"</span>
+        </div>
+
+        <div class="info-box" style="background: #e3f2fd; border: 2px solid #2196f3; padding: 15px 20px; margin: 15px 0; border-radius: 8px; color: #0d47a1;">
+            <strong> Принцип EAFP в Python:</strong><br>
+            «Easier to Ask Forgiveness than Permission» — «Проще просить прощения, чем разрешения». В Python принято <strong>сначала делать</strong>, а потом <strong>ловить ошибки</strong>, а не проверять все условия заранее. Но для учебного задания вариант с <code>if</code> подходит лучше — он нагляднее.
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ЧТО ПРОВЕРЯЕТ ПРЕПОДАВАТЕЛЬ -->
+        <h2>📋 ЧТО ПРОВЕРЯЕТ ПРЕПОДАВАТЕЛЬ</h2>
+        
+        <table>
+            <tr>
+                <th>Критерий</th>
+                <th>Что должно быть</th>
+                <th>Баллы</th>
+            </tr>
+            <tr>
+                <td>✅ Объявление функции через <code>def</code></td>
+                <td>Правильный синтаксис, имя функции, параметры</td>
+                <td>1</td>
+            </tr>
+            <tr>
+                <td>✅ Три параметра (a, b, operation)</td>
+                <td>Функция принимает именно то, что просят</td>
+                <td>1</td>
+            </tr>
+            <tr>
+                <td>✅ Использование <code>return</code></td>
+                <td>Функция возвращает результат, а не печатает его</td>
+                <td>1</td>
+            </tr>
+            <tr>
+                <td>✅ Обработка всех 4 операций</td>
+                <td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> работают корректно</td>
+                <td>1</td>
+            </tr>
+            <tr>
+                <td>✅ Обработка деления на ноль</td>
+                <td>Возвращает строку «Ошибка: деление на ноль»</td>
+                <td>1</td>
+            </tr>
+            <tr>
+                <td>✅ Тестирование функции</td>
+                <td>Вызов функции с разными параметрами и вывод результатов</td>
+                <td>1</td>
+            </tr>
+        </table>
+
+        <div class="section-divider"></div>
+
+        <!-- ТИПИЧНЫЕ ОШИБКИ -->
+        <h2>🐛 ТИПИЧНЫЕ ОШИБКИ СТУДЕНТОВ</h2>
+
+        <div class="error-box">
+            <strong>❌ Ошибка 1: Использование <code>print</code> вместо <code>return</code></strong>
+            <div class="code-block" style="margin-top: 10px; background: #4a2020;">
+<span class="keyword">def</span> <span class="function">calculate</span>(a, b, operation):
+    <span class="keyword">if</span> operation == <span class="string">'+'</span>:
+        <span class="builtin">print</span>(a + b)  <span class="comment"># ❌ НЕПРАВИЛЬНО! Функция ничего не возвращает</span>
+            </div>
+            <p><strong>Почему плохо:</strong> результат нельзя сохранить в переменную или использовать дальше. Функция должна <strong>возвращать</strong> значение через <code>return</code>, а не печатать его.</p>
+        </div>
+
+        <div class="error-box">
+            <strong>❌ Ошибка 2: Деление на ноль не обработано</strong>
+            <div class="code-block" style="margin-top: 10px; background: #4a2020;">
+<span class="keyword">def</span> <span class="function">calculate</span>(a, b, operation):
+    <span class="keyword">if</span> operation == <span class="string">'/'</span>:
+        <span class="keyword">return</span> a / b  <span class="comment"># ❌ Упадёт с ZeroDivisionError при b=0</span>
+            </div>
+            <p><strong>Почему плохо:</strong> программа «упадёт» с некрасивой ошибкой. Нужно либо проверить <code>if b == 0</code>, либо использовать <code>try/except</code>.</p>
+        </div>
+
+        <div class="error-box">
+            <strong>❌ Ошибка 3: Неправильное сравнение строк</strong>
+            <div class="code-block" style="margin-top: 10px; background: #4a2020;">
+<span class="keyword">if</span> operation = <span class="string">'+'</span>:  <span class="comment"># ❌ Одинарное = — это присваивание!</span>
+    <span class="keyword">return</span> a + b
+            </div>
+            <p><strong>Почему плохо:</strong> одинарное <code>=</code> — это присваивание, для сравнения нужно <code>==</code>. Python выдаст <code>SyntaxError</code>.</p>
+        </div>
+
+        <div class="error-box">
+            <strong> Ошибка 4: Забыли <code>else</code> для неизвестной операции</strong>
+            <div class="code-block" style="margin-top: 10px; background: #4a2020;">
+<span class="keyword">def</span> <span class="function">calculate</span>(a, b, operation):
+    <span class="keyword">if</span> operation == <span class="string">'+'</span>:
+        <span class="keyword">return</span> a + b
+    <span class="comment">#  Нет else — функция вернёт None при неизвестной операции</span>
+            </div>
+            <p><strong>Почему плохо:</strong> если передать <code>operation='^'</code>, функция вернёт <code>None</code> — это может сломать код, который её вызывает.</p>
+        </div>
+
+        <div class="error-box">
+            <strong>❌ Ошибка 5: Неправильный порядок проверки деления на ноль</strong>
+            <div class="code-block" style="margin-top: 10px; background: #4a2020;">
+<span class="keyword">if</span> operation == <span class="string">'/'</span>:
+    <span class="keyword">return</span> a / b  <span class="comment"># ❌ Сначала деление — упадёт при b=0</span>
+<span class="keyword">elif</span> b == <span class="number">0</span>:  <span class="comment"># ❌ Сюда код не дойдёт, если operation == '/'</span>
+    <span class="keyword">return</span> <span class="string">"Ошибка"</span>
+            </div>
+            <p><strong>Почему плохо:</strong> проверка деления на ноль должна быть <strong>вместе</strong> с проверкой операции деления, а не отдельно.</p>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ДОПОЛНИТЕЛЬНЫЕ ВОПРОСЫ ПРЕПОДАВАТЕЛЯ -->
+        <h2>🎓 ВОЗМОЖНЫЕ ДОПОЛНИТЕЛЬНЫЕ ВОПРОСЫ ПРЕПОДАВАТЕЛЯ</h2>
+        
+        <div class="question-block">
+            <strong>Вопрос 1:</strong> Что вернёт функция, если не сработает ни один <code>return</code>?<br>
+            <strong>Ответ:</strong> Вернёт <code>None</code> — специальное значение «ничего» в Python.
+        </div>
+        
+        <div class="question-block">
+            <strong>Вопрос 2:</strong> В чём разница между <code>print</code> и <code>return</code>?<br>
+            <strong>Ответ:</strong> <code>print</code> выводит текст на экран (для человека), <code>return</code> возвращает значение в программу (для дальнейшего использования).
+        </div>
+        
+        <div class="question-block">
+            <strong>Вопрос 3:</strong> Можно ли в функции использовать <code>input()</code>?<br>
+            <strong>Ответ:</strong> Технически да, но это плохая практика. Функция должна получать данные через параметры, а не запрашивать их у пользователя — так её легче тестировать и использовать в разных местах.
+        </div>
+        
+        <div class="question-block">
+            <strong>Вопрос 4:</strong> Что такое «чистая функция» (pure function)?<br>
+            <strong>Ответ:</strong> Функция, которая всегда возвращает одинаковый результат для одинаковых входных данных и не имеет побочных эффектов (не меняет глобальные переменные, не печатает, не читает файлы). Наша <code>calculate</code> — чистая функция.
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ИТОГОВЫЙ ВЫВОД -->
+        <div class="conclusion">
+            <h3>📌 ИТОГОВЫЙ ВЫВОД ДЛЯ ОТВЕТА НА ЭКЗАМЕНЕ</h3>
+            
+            <p><strong>Функция</strong> — это независимый именованный блок кода, который принимает параметры, выполняет действия и возвращает результат через <code>return</code>. <strong>Метод класса</strong> — это функция, определённая внутри класса, которая получает ссылку на объект (<code>self</code>) и может работать с его данными.</p>
+            
+            <p><strong>REST API</strong> — это архитектурный стиль общения программ через HTTP, где каждый ресурс имеет URL, а операции выполняются через HTTP-методы: <code>GET</code> (получить), <code>POST</code> (создать), <code>PUT</code> (обновить целиком), <code>PATCH</code> (обновить частично), <code>DELETE</code> (удалить).</p>
+            
+            <p><strong>Практическая часть</strong> демонстрирует создание функции с параметрами, каскадной проверкой операций, обработкой деления на ноль через <code>if</code> и возвратом результата через <code>return</code>. Функция протестирована на всех возможных сценариях, включая граничные случаи.</p>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; color: #666; font-style: italic;">
+            Время ответа: теория — 7-8 минут, демонстрация кода — 5 минут.<br>
+            <strong>Оценка: 5 (отлично)</strong> — при уверенном объяснении всех пунктов и понимании разницы между функцией и методом.
+        </div>
+    </div>
+</body>
+</html>

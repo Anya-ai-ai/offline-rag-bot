@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Билет №6 — Реляционные БД и API-ключи | МДК.01.02</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-code: #1e1e1e;
+            --text: #1e1e1e;
+            --text-secondary: #5a5a5a;
+            --accent: #007acc;
+            --accent-soft: #e8f4fc;
+            --border: #e0e0e0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .page {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 40px 32px 80px;
+        }
+
+        .header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 28px;
+            margin-bottom: 40px;
+        }
+
+        .header-meta {
+            font-size: 13px;
+            color: var(--text-secondary);
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        .header .subtitle {
+            font-size: 17px;
+            color: var(--text-secondary);
+        }
+
+        .nav {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            font-size: 13px;
+            color: var(--accent);
+            text-decoration: none;
+            padding: 4px 10px;
+            border-radius: 4px;
+            background: var(--accent-soft);
+            font-weight: 500;
+        }
+
+        .nav a:hover { background: #d0ebf8; }
+
+        section { margin-bottom: 56px; }
+
+        h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2 .num {
+            background: var(--accent);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin: 28px 0 12px;
+        }
+
+        p { margin-bottom: 14px; }
+
+        .question {
+            background: var(--bg-secondary);
+            border-left: 4px solid var(--accent);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 24px;
+            font-size: 15px;
+        }
+
+        .question strong { color: var(--accent); font-weight: 600; }
+
+        .card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px 22px;
+            margin: 16px 0;
+        }
+
+        .card.success { border-color: #c3e6cb; background: #f0fff4; }
+        .card.warning { border-color: #ffe58f; background: #fffbe6; }
+        .card.info { border-color: #91d5ff; background: #e6f7ff; }
+        .card.danger { border-color: #f5c6cb; background: #fff5f5; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            font-size: 14.5px;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 11px 14px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--bg-secondary);
+            font-weight: 600;
+        }
+
+        tr:hover td { background: #fafbfc; }
+
+        .code-block {
+            background: var(--bg-code);
+            color: #d4d4d4;
+            font-family: 'IBM Plex Mono', 'Consolas', monospace;
+            font-size: 13.5px;
+            line-height: 1.55;
+            padding: 18px 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+
+        .code-block .comment { color: #6a9955; }
+        .code-block .keyword { color: #569cd6; }
+        .code-block .string  { color: #ce9178; }
+        .code-block .function{ color: #dcdcaa; }
+        .code-block .number  { color: #b5cea8; }
+        .code-block .type    { color: #4ec9b0; }
+        .code-block .builtin { color: #dcdcaa; }
+
+        .code-inline {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.9em;
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #c7254e;
+        }
+
+        ul, ol { margin: 10px 0 16px 24px; }
+        li { margin-bottom: 6px; }
+
+        .badge {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 4px;
+            margin-right: 6px;
+        }
+
+        .badge-blue   { background: #e6f7ff; color: #0050b3; }
+        .badge-green  { background: #f0fff4; color: #135200; }
+        .badge-orange { background: #fff7e6; color: #ad4e00; }
+        .badge-red    { background: #fff1f0; color: #a8071a; }
+
+        .footer {
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        @media print {
+            .nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+
+        <header class="header">
+            <div class="header-meta">МДК.01.02 · Группа ИН-508 · Экзамен</div>
+            <h1>Билет №6 — Реляционные БД и API-ключи</h1>
+            <div class="subtitle">Подробный разбор теории + SQL-практика</div>
+            <nav class="nav">
+                <a href="#q1">Вопрос 1 · Реляционная БД</a>
+                <a href="#q2">Вопрос 2 · API-ключ</a>
+                <a href="#practice">Практика · SQL</a>
+                <a href="#sql-break">Разбор SQL-запроса</a>
+            </nav>
+        </header>
+
+        <!-- ВОПРОС 1 -->
+        <section id="q1">
+            <h2><span class="num">1</span> Что такое реляционная база данных? Что такое PRIMARY KEY?</h2>
+
+            <div class="question">
+                <strong>Вопрос:</strong> Что такое реляционная база данных? Что такое первичный ключ (PRIMARY KEY)?
+            </div>
+
+            <h3>Что такое реляционная база данных</h3>
+            <p>
+                <strong>Реляционная база данных</strong> (Relational Database) — это база данных,
+                в которой информация хранится в виде <strong>таблиц</strong>, связанных между собой.
+            </p>
+            <ul>
+                <li>Каждая <strong>таблица</strong> — набор строк и столбцов (как Excel).</li>
+                <li><strong>Строка</strong> = одна запись (один пользователь, одно сообщение).</li>
+                <li><strong>Столбец</strong> = одно поле (имя, возраст, дата).</li>
+                <li>Таблицы можно <strong>связывать</strong> друг с другом через ключи.</li>
+            </ul>
+            <p>
+                Самый популярный язык для работы с такими базами — <strong>SQL</strong>.<br>
+                Примеры СУБД: MySQL, PostgreSQL, SQLite, MariaDB.
+            </p>
+
+            <div class="card info">
+                <strong>Аналогия</strong><br>
+                Школьный журнал:<br>
+                • Таблица «Ученики» (id, имя, класс)<br>
+                • Таблица «Оценки» (id, id_ученика, предмет, оценка)<br>
+                Они связаны: у каждой оценки есть <code class="code-inline">id_ученика</code>, который указывает на конкретного ученика.
+            </div>
+
+            <h3>Что такое первичный ключ (PRIMARY KEY)</h3>
+            <p>
+                <strong>Первичный ключ</strong> — это столбец (или несколько столбцов), который
+                <strong>однозначно идентифицирует</strong> каждую строку в таблице.
+            </p>
+
+            <p><strong>Свойства PRIMARY KEY:</strong></p>
+            <ul>
+                <li>Значения <strong>уникальны</strong> (не повторяются)</li>
+                <li>Не может быть <code class="code-inline">NULL</code> (пустым)</li>
+                <li>Обычно это столбец <code class="code-inline">id</code> с автоинкрементом (сам увеличивается: 1, 2, 3…)</li>
+            </ul>
+
+            <h3>Зачем он нужен</h3>
+            <ul>
+                <li>Быстро находить нужную строку</li>
+                <li>Связывать таблицы между собой (внешний ключ ссылается на первичный)</li>
+                <li>Гарантировать, что не будет двух одинаковых записей</li>
+            </ul>
+
+            <div class="code-block">
+<span class="keyword">CREATE TABLE</span> users (
+    id <span class="type">INT</span> <span class="keyword">AUTO_INCREMENT PRIMARY KEY</span>,   <span class="comment">-- первичный ключ</span>
+    username <span class="type">VARCHAR</span>(<span class="number">100</span>) <span class="keyword">NOT NULL</span>,
+    messages_count <span class="type">INT</span> <span class="keyword">DEFAULT</span> <span class="number">0</span>
+);
+            </div>
+        </section>
+
+        <!-- ВОПРОС 2 -->
+        <section id="q2">
+            <h2><span class="num">2</span> Что такое API-ключ? Почему нельзя хранить в коде?</h2>
+
+            <div class="question">
+                <strong>Вопрос:</strong> Что такое API-ключ (token)? Почему его нельзя хранить прямо в коде программы?
+            </div>
+
+            <h3>Что такое API-ключ (token)</h3>
+            <p>
+                <strong>API-ключ</strong> (или токен) — это секретная строка, которая подтверждает,
+                что <strong>именно ты</strong> имеешь право обращаться к сервису.
+            </p>
+            <p>Примеры:</p>
+            <ul>
+                <li><code class="code-inline">TELEGRAM_BOT_TOKEN</code> — чтобы бот мог отправлять и получать сообщения</li>
+                <li><code class="code-inline">YANDEX_API_KEY</code> — чтобы обращаться к YandexGPT</li>
+                <li>Ключи от OpenAI, Groq, Hugging Face и т.д.</li>
+            </ul>
+            <p>Это как <strong>пароль</strong> или <strong>пропуск</strong> для программы.</p>
+
+            <h3>Почему нельзя хранить ключ прямо в коде</h3>
+            <div class="card danger">
+                <strong>Плохо:</strong>
+                <div class="code-block" style="margin-top: 10px;">
+TOKEN = <span class="string">"123456:ABC-DEF..."</span>   <span class="comment"># прямо в bot.py</span>
+                </div>
+                <p style="margin-top: 12px; margin-bottom: 0;">
+                    Если залить файл на GitHub (или отправить кому-то), ключ увидят все.
+                    Злоумышленник сможет управлять ботом, тратить твои лимиты API и читать сообщения.
+                </p>
+            </div>
+
+            <h3>Как правильно хранить ключи</h3>
+            <table>
+                <tr>
+                    <th>Способ</th>
+                    <th>Как работает</th>
+                    <th>Рекомендуется</th>
+                </tr>
+                <tr>
+                    <td>Переменные окружения (<code class="code-inline">.env</code>)</td>
+                    <td>Ключ лежит в файле <code class="code-inline">.env</code>, который <strong>не</strong> попадает в Git</td>
+                    <td><span class="badge badge-green">Да</span></td>
+                </tr>
+                <tr>
+                    <td>GitHub Secrets</td>
+                    <td>Ключ хранится в настройках репозитория, подставляется в Actions</td>
+                    <td><span class="badge badge-green">Да</span> (для ботов)</td>
+                </tr>
+                <tr>
+                    <td>Прямо в коде</td>
+                    <td>Виден всем, кто имеет доступ к файлу</td>
+                    <td><span class="badge badge-red">Нет</span></td>
+                </tr>
+            </table>
+
+            <div class="card success">
+                <strong>Правильный подход:</strong>
+                <div class="code-block" style="margin-top: 10px;">
+<span class="keyword">import</span> os
+TOKEN = os.getenv(<span class="string">"TELEGRAM_BOT_TOKEN"</span>)
+                </div>
+                <p style="margin-top: 10px; margin-bottom: 0;">
+                    Сам ключ лежит либо в <code class="code-inline">.env</code>, либо в GitHub Secrets.
+                </p>
+            </div>
+        </section>
+
+        <!-- ПРАКТИКА -->
+        <section id="practice">
+            <h2><span class="num">3</span> Практическое задание</h2>
+
+            <div class="question">
+                <strong>Среда:</strong> phpMyAdmin на хостинге<br><br>
+                <strong>Задание:</strong> Напишите SQL-запрос для создания таблицы <code class="code-inline">users</code> с полями:
+                <ul style="margin-top: 10px; margin-bottom: 0;">
+                    <li><code class="code-inline">id</code> — INT, автоинкремент, первичный ключ</li>
+                    <li><code class="code-inline">username</code> — VARCHAR(100), не NULL</li>
+                    <li><code class="code-inline">messages_count</code> — INT, по умолчанию 0</li>
+                    <li><code class="code-inline">created_at</code> — TIMESTAMP, по умолчанию текущее время</li>
+                </ul>
+            </div>
+
+            <h3>Готовый SQL-запрос</h3>
+            <div class="code-block">
+<span class="keyword">CREATE TABLE</span> users (
+    id <span class="type">INT</span> <span class="keyword">AUTO_INCREMENT PRIMARY KEY</span>,
+    username <span class="type">VARCHAR</span>(<span class="number">100</span>) <span class="keyword">NOT NULL</span>,
+    messages_count <span class="type">INT</span> <span class="keyword">DEFAULT</span> <span class="number">0</span>,
+    created_at <span class="type">TIMESTAMP</span> <span class="keyword">DEFAULT CURRENT_TIMESTAMP</span>
+);
+            </div>
+        </section>
+
+        <!-- РАЗБОР SQL -->
+        <section id="sql-break">
+            <h2><span class="num">4</span> Построчный разбор SQL-запроса</h2>
+
+            <table>
+                <tr>
+                    <th>Часть запроса</th>
+                    <th>Что означает</th>
+                </tr>
+                <tr>
+                    <td><code class="code-inline">CREATE TABLE users</code></td>
+                    <td>Создай таблицу с именем <code class="code-inline">users</code></td>
+                </tr>
+                <tr>
+                    <td><code class="code-inline">id INT AUTO_INCREMENT PRIMARY KEY</code></td>
+                    <td>Целое число, само увеличивается, первичный ключ</td>
+                </tr>
+                <tr>
+                    <td><code class="code-inline">username VARCHAR(100) NOT NULL</code></td>
+                    <td>Строка до 100 символов, обязательное поле</td>
+                </tr>
+                <tr>
+                    <td><code class="code-inline">messages_count INT DEFAULT 0</code></td>
+                    <td>Целое число, если не указали — будет 0</td>
+                </tr>
+                <tr>
+                    <td><code class="code-inline">created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP</code></td>
+                    <td>Дата и время, автоматически ставится текущее</td>
+                </tr>
+            </table>
+
+            <h3>Что получится после выполнения</h3>
+            <div class="code-block">
+| id | username | messages_count | created_at          |
+|----|----------|----------------|---------------------|
+| 1  | ivan     | 0              | 2026-10-05 10:30:00 |
+| 2  | anna     | 0              | 2026-10-05 10:31:15 |
+            </div>
+
+            <h3>Полезные SQL-термины</h3>
+            <table>
+                <tr>
+                    <th>Термин</th>
+                    <th>Значение</th>
+                </tr>
+                <tr>
+                    <td><code class="code-inline">INT</code></td>
+                    <td>Целое число</td>
+                </tr>
+                <tr>
+                    <td><code class="code-inline">VARCHAR(n)</code></td>
+                    <td>Строка переменной длины (максимум n символов)</td>
+                </tr>
+                <tr>
+                    <td><code class="code-inline">TIMESTAMP</code></td>
+                    <td>Дата + время</td>
+                </tr>
+                <tr>
+                    <td><code class="code-inline">AUTO_INCREMENT</code></td>
+                    <td>Значение увеличивается автоматически</td>
+                </tr>
+                <tr>
+                    <td><code class="code-inline">NOT NULL</code></td>
+                    <td>Поле обязательно (нельзя оставить пустым)</td>
+                </tr>
+                <tr>
+                    <td><code class="code-inline">DEFAULT</code></td>
+                    <td>Значение по умолчанию, если не указали</td>
+                </tr>
+                <tr>
+                    <td><code class="code-inline">PRIMARY KEY</code></td>
+                    <td>Уникальный идентификатор строки</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- ИТОГ -->
+        <section>
+            <h2><span class="num">✓</span> Итоговый вывод для ответа на экзамене</h2>
+
+            <div class="card">
+                <p>
+                    <strong>Реляционная база данных</strong> хранит данные в связанных таблицах.
+                    <strong>PRIMARY KEY</strong> — уникальный идентификатор каждой строки
+                    (обычно <code class="code-inline">id</code> с <code class="code-inline">AUTO_INCREMENT</code>).
+                </p>
+                <p>
+                    <strong>API-ключ (token)</strong> — секретный «пропуск» для доступа к сервису.
+                    Его нельзя хранить в коде, потому что он может утечь.
+                    Правильно — использовать переменные окружения (<code class="code-inline">.env</code>)
+                    или GitHub Secrets.
+                </p>
+                <p>
+                    SQL-запрос <code class="code-inline">CREATE TABLE</code> создаёт таблицу с нужными полями,
+                    типами данных и ограничениями (<code class="code-inline">NOT NULL</code>,
+                    <code class="code-inline">DEFAULT</code>, <code class="code-inline">PRIMARY KEY</code>).
+                </p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            МДК.01.02 «Разработка мобильных приложений с поддержкой ИИ» · Группа ИН-508<br>
+            Билет №6 · Подготовка к экзамену
+        </footer>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Билет №5 — NumPy и эмбеддинги | МДК.01.02</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-code: #1e1e1e;
+            --text: #1e1e1e;
+            --text-secondary: #5a5a5a;
+            --accent: #007acc;
+            --accent-soft: #e8f4fc;
+            --border: #e0e0e0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .page {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 40px 32px 80px;
+        }
+
+        .header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 28px;
+            margin-bottom: 40px;
+        }
+
+        .header-meta {
+            font-size: 13px;
+            color: var(--text-secondary);
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        .header .subtitle {
+            font-size: 17px;
+            color: var(--text-secondary);
+        }
+
+        .nav {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            font-size: 13px;
+            color: var(--accent);
+            text-decoration: none;
+            padding: 4px 10px;
+            border-radius: 4px;
+            background: var(--accent-soft);
+            font-weight: 500;
+        }
+
+        .nav a:hover { background: #d0ebf8; }
+
+        section { margin-bottom: 56px; }
+
+        h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2 .num {
+            background: var(--accent);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin: 28px 0 12px;
+        }
+
+        p { margin-bottom: 14px; }
+
+        .question {
+            background: var(--bg-secondary);
+            border-left: 4px solid var(--accent);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 24px;
+            font-size: 15px;
+        }
+
+        .question strong { color: var(--accent); font-weight: 600; }
+
+        .card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px 22px;
+            margin: 16px 0;
+        }
+
+        .card.success { border-color: #c3e6cb; background: #f0fff4; }
+        .card.warning { border-color: #ffe58f; background: #fffbe6; }
+        .card.info { border-color: #91d5ff; background: #e6f7ff; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            font-size: 14.5px;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 11px 14px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--bg-secondary);
+            font-weight: 600;
+        }
+
+        tr:hover td { background: #fafbfc; }
+
+        .code-block {
+            background: var(--bg-code);
+            color: #d4d4d4;
+            font-family: 'IBM Plex Mono', 'Consolas', monospace;
+            font-size: 13.5px;
+            line-height: 1.55;
+            padding: 18px 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+
+        .code-block .comment { color: #6a9955; }
+        .code-block .keyword { color: #569cd6; }
+        .code-block .string  { color: #ce9178; }
+        .code-block .function{ color: #dcdcaa; }
+        .code-block .number  { color: #b5cea8; }
+        .code-block .class   { color: #4ec9b0; }
+        .code-block .builtin { color: #dcdcaa; }
+
+        .code-inline {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.9em;
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #c7254e;
+        }
+
+        .schema {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 16px 0;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        ul, ol { margin: 10px 0 16px 24px; }
+        li { margin-bottom: 6px; }
+
+        .badge {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 4px;
+            margin-right: 6px;
+        }
+
+        .badge-blue   { background: #e6f7ff; color: #0050b3; }
+        .badge-green  { background: #f0fff4; color: #135200; }
+        .badge-orange { background: #fff7e6; color: #ad4e00; }
+        .badge-purple { background: #f9f0ff; color: #531dab; }
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 650px) {
+            .method-grid { grid-template-columns: 1fr; }
+        }
+
+        .method-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px 18px;
+        }
+
+        .method-card .name {
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .method-card .desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .method-card .example {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 6px 10px;
+            border-radius: 4px;
+        }
+
+        .footer {
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        @media print {
+            .nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+
+        <header class="header">
+            <div class="header-meta">МДК.01.02 · Группа ИН-508 · Экзамен</div>
+            <h1>Билет №5 — NumPy и эмбеддинги</h1>
+            <div class="subtitle">Подробный разбор теории + практики + популярные функции NumPy</div>
+            <nav class="nav">
+                <a href="#q1">Вопрос 1 · NumPy</a>
+                <a href="#q2">Вопрос 2 · Эмбеддинги</a>
+                <a href="#practice">Практика</a>
+                <a href="#randint">Разбор randint</a>
+                <a href="#functions">Популярные функции</a>
+                <a href="#output">Пример вывода</a>
+            </nav>
+        </header>
+
+        <!-- ВОПРОС 1 -->
+        <section id="q1">
+            <h2><span class="num">1</span> Что такое библиотека NumPy? Чем массив отличается от списка?</h2>
+
+            <div class="question">
+                <strong>Вопрос:</strong> Что такое библиотека <code class="code-inline">numpy</code>? Чем массив numpy отличается от обычного списка Python?
+            </div>
+
+            <h3>Что такое NumPy</h3>
+            <p>
+                <strong>NumPy</strong> (Numerical Python) — библиотека Python для работы с <strong>числами и массивами</strong>.
+                Она очень быстрая и удобная, когда нужно работать с большими наборами чисел
+                (математика, данные, нейросети, обработка изображений).
+            </p>
+            <p>pandas внутри себя часто использует именно NumPy.</p>
+
+            <h3>Что такое массив NumPy (ndarray)</h3>
+            <p>
+                Это специальный контейнер для хранения чисел (или других данных <strong>одного типа</strong>).
+                Выглядит почти как список Python, но работает гораздо быстрее и умеет много полезных операций.
+            </p>
+
+            <div class="code-block">
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+arr = np.array([<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>, <span class="number">40</span>])
+<span class="builtin">print</span>(arr)          <span class="comment"># [10 20 30 40]</span>
+            </div>
+
+            <h3>Главные отличия массива NumPy от списка Python</h3>
+            <table>
+                <tr>
+                    <th>Характеристика</th>
+                    <th>Список Python (list)</th>
+                    <th>Массив NumPy (ndarray)</th>
+                </tr>
+                <tr>
+                    <td>Тип данных элементов</td>
+                    <td>Могут быть разные (int, str…)</td>
+                    <td>Все элементы <strong>одного типа</strong></td>
+                </tr>
+                <tr>
+                    <td>Скорость</td>
+                    <td>Медленнее</td>
+                    <td>Намного быстрее</td>
+                </tr>
+                <tr>
+                    <td>Математические операции</td>
+                    <td>Нужно писать циклы</td>
+                    <td>Работают сразу на весь массив</td>
+                </tr>
+                <tr>
+                    <td>Память</td>
+                    <td>Больше</td>
+                    <td>Экономнее</td>
+                </tr>
+                <tr>
+                    <td>Удобство для науки/ИИ</td>
+                    <td>Низкое</td>
+                    <td>Высокое</td>
+                </tr>
+            </table>
+
+            <h3>Наглядный пример разницы</h3>
+            <div class="code-block">
+<span class="comment"># Обычный список</span>
+a = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]
+b = [<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>]
+<span class="builtin">print</span>(a + b)        <span class="comment"># [1, 2, 3, 4, 5, 6]  — просто склеились</span>
+
+<span class="comment"># Массив NumPy</span>
+a = np.array([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])
+b = np.array([<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>])
+<span class="builtin">print</span>(a + b)        <span class="comment"># [5 7 9]  — сложились поэлементно</span>
+<span class="builtin">print</span>(a * <span class="number">2</span>)        <span class="comment"># [2 4 6]  — умножились на 2</span>
+            </div>
+
+            <div class="card info">
+                <strong>Аналогия</strong><br>
+                Список Python — как обычная сумка: можно кидать что угодно (яблоко, тетрадь, телефон).<br>
+                Массив NumPy — как специальный контейнер только для одинаковых предметов (только яблоки).
+                Зато с ними можно быстро делать математику.
+            </div>
+        </section>
+
+        <!-- ВОПРОС 2 -->
+        <section id="q2">
+            <h2><span class="num">2</span> Что такое эмбеддинг? Как текст превращается в вектор?</h2>
+
+            <div class="question">
+                <strong>Вопрос:</strong> Что такое эмбеддинг (vector embedding)? Как текст превращается в вектор чисел?
+            </div>
+
+            <h3>Что такое эмбеддинг</h3>
+            <p>
+                <strong>Эмбеддинг</strong> (vector embedding) — это способ превратить что-то сложное
+                (текст, картинку, пользователя) в <strong>вектор чисел</strong> фиксированной длины.
+            </p>
+            <p>Пример:</p>
+            <ul>
+                <li>Слово «кот» → <code class="code-inline">[0.12, -0.45, 0.88, ..., 0.03]</code> (например, 384 или 1536 чисел)</li>
+                <li>Предложение «Я люблю программирование» → другой вектор чисел</li>
+            </ul>
+            <p>
+                Эти числа подобраны так, что <strong>похожие по смыслу тексты</strong> имеют
+                <strong>похожие векторы</strong>.
+            </p>
+
+            <h3>Зачем это нужно</h3>
+            <p>Нейросеть не понимает слова напрямую. Она понимает только числа.</p>
+            <p>Эмбеддинг — это «перевод» текста на язык чисел, понятный модели.</p>
+            <p>Благодаря эмбеддингам можно:</p>
+            <ul>
+                <li>искать похожие тексты (семантический поиск),</li>
+                <li>делать RAG (поиск по своим лекциям),</li>
+                <li>сравнивать смысл предложений,</li>
+                <li>кластеризовать сообщения.</li>
+            </ul>
+
+            <h3>Как текст превращается в вектор</h3>
+            <ol>
+                <li>
+                    <strong>Токенизация</strong> — текст разбивается на кусочки (токены): слова или части слов.<br>
+                    Пример: «Машинное обучение» → <code class="code-inline">["Машин", "ное", "обуч", "ение"]</code>
+                </li>
+                <li>Каждому токену уже заранее известен свой вектор (из таблицы эмбеддингов модели).</li>
+                <li>Модель обрабатывает последовательность токенов и выдаёт <strong>один итоговый вектор</strong> для всего текста.</li>
+                <li>Вектор можно сохранять в векторную базу (ChromaDB, FAISS) и потом искать по нему похожие тексты.</li>
+            </ol>
+
+            <div class="card info">
+                <strong>Аналогия</strong><br>
+                У каждого текста есть «отпечаток пальца» из чисел.
+                Похожие по смыслу тексты имеют похожие отпечатки.
+                Нейросеть сравнивает эти отпечатки, а не сами слова.
+            </div>
+        </section>
+
+        <!-- ПРАКТИКА -->
+        <section id="practice">
+            <h2><span class="num">3</span> Практическое задание</h2>
+
+            <div class="question">
+                <strong>Задание:</strong> Создайте с помощью numpy массив из 20 случайных целых чисел от 1 до 100.
+                Найдите и выведите: максимальное значение, минимальное значение, среднее арифметическое
+                и отсортируйте массив по возрастанию.
+            </div>
+
+            <h3>Готовый код</h3>
+            <div class="code-block">
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Создаём массив из 20 случайных целых чисел от 1 до 100</span>
+arr = np.random.randint(<span class="number">1</span>, <span class="number">101</span>, size=<span class="number">20</span>)
+
+<span class="builtin">print</span>(<span class="string">"Исходный массив:"</span>)
+<span class="builtin">print</span>(arr)
+<span class="builtin">print</span>()
+
+<span class="comment"># Максимум</span>
+<span class="builtin">print</span>(<span class="string">"Максимум:"</span>, arr.max())        <span class="comment"># или np.max(arr)</span>
+
+<span class="comment"># Минимум</span>
+<span class="builtin">print</span>(<span class="string">"Минимум:"</span>, arr.min())         <span class="comment"># или np.min(arr)</span>
+
+<span class="comment"># Среднее</span>
+<span class="builtin">print</span>(<span class="string">"Среднее:"</span>, arr.mean())        <span class="comment"># или np.mean(arr)</span>
+
+<span class="comment"># Сортировка по возрастанию</span>
+sorted_arr = np.sort(arr)
+<span class="builtin">print</span>(<span class="string">"Отсортированный массив:"</span>)
+<span class="builtin">print</span>(sorted_arr)
+            </div>
+        </section>
+
+        <!-- РАЗБОР RANDINT -->
+        <section id="randint">
+            <h2><span class="num">4</span> Разбор <code style="font-family:'IBM Plex Mono'">np.random.randint</code></h2>
+
+            <div class="code-block">
+np.random.randint(<span class="number">1</span>, <span class="number">101</span>, size=<span class="number">20</span>)
+            </div>
+
+            <h3>По частям</h3>
+            <ol>
+                <li>
+                    <strong><code class="code-inline">np</code></strong> — короткое имя библиотеки NumPy
+                    (<code class="code-inline">import numpy as np</code>).
+                </li>
+                <li>
+                    <strong><code class="code-inline">.random</code></strong> — модуль (раздел) внутри NumPy,
+                    который отвечает за всё случайное.
+                </li>
+                <li>
+                    <strong><code class="code-inline">.randint</code></strong> — конкретная функция,
+                    которая генерирует случайные <strong>целые</strong> числа.
+                </li>
+            </ol>
+
+            <div class="schema">np . random . randint (1, 101, size=20)
+│    │        │
+│    │        └── функция «дай случайные целые числа»
+│    └── раздел библиотеки, отвечающий за случайность
+└── сама библиотека NumPy</div>
+
+            <h3>Параметры функции</h3>
+            <table>
+                <tr>
+                    <th>Параметр</th>
+                    <th>Что означает</th>
+                    <th>В нашем примере</th>
+                </tr>
+                <tr>
+                    <td><code class="code-inline">low</code></td>
+                    <td>Нижняя граница (включается)</td>
+                    <td><code class="code-inline">1</code></td>
+                </tr>
+                <tr>
+                    <td><code class="code-inline">high</code></td>
+                    <td>Верхняя граница (<strong>не</strong> включается)</td>
+                    <td><code class="code-inline">101</code></td>
+                </tr>
+                <tr>
+                    <td><code class="code-inline">size</code></td>
+                    <td>Сколько чисел нужно</td>
+                    <td><code class="code-inline">20</code></td>
+                </tr>
+            </table>
+
+            <div class="card warning">
+                <strong>Важно:</strong> пишем <code class="code-inline">101</code>, а не <code class="code-inline">100</code>,
+                чтобы число 100 тоже могло выпасть (верхняя граница не включается).
+            </div>
+        </section>
+
+        <!-- ПРИМЕР ВЫВОДА -->
+        <section id="output">
+            <h2><span class="num">5</span> Пример вывода программы</h2>
+
+            <p>Числа каждый раз случайные. Вот пример (с фиксированным seed=42):</p>
+
+            <div class="code-block">
+Исходный массив:
+[ 52  93  15  72  61  21  83  87  75  75  88 100  24   3  22  53   2  88
+  30  38]
+
+Максимум: 100
+Минимум: 2
+Среднее: 54.1
+Отсортированный массив:
+[  2   3  15  21  22  24  30  38  52  53  61  72  75  75  83  87  88  88
+  93 100]
+            </div>
+
+            <h3>Что делает каждая строка</h3>
+            <table>
+                <tr>
+                    <th>Код</th>
+                    <th>Что происходит</th>
+                </tr>
+                <tr>
+                    <td><code class="code-inline">np.random.randint(1, 101, size=20)</code></td>
+                    <td>Создаёт 20 случайных целых от 1 до 100</td>
+                </tr>
+                <tr>
+                    <td><code class="code-inline">arr.max()</code></td>
+                    <td>Находит самое большое число</td>
+                </tr>
+                <tr>
+                    <td><code class="code-inline">arr.min()</code></td>
+                    <td>Находит самое маленькое число</td>
+                </tr>
+                <tr>
+                    <td><code class="code-inline">arr.mean()</code></td>
+                    <td>Считает среднее арифметическое</td>
+                </tr>
+                <tr>
+                    <td><code class="code-inline">np.sort(arr)</code></td>
+                    <td>Возвращает <strong>новый</strong> отсортированный массив</td>
+                </tr>
+            </table>
+
+            <div class="card success">
+                <strong>Важно:</strong> <code class="code-inline">np.sort(arr)</code> не меняет исходный массив,
+                а возвращает новый. Исходный <code class="code-inline">arr</code> остаётся в том же порядке.
+            </div>
+        </section>
+
+        <!-- ПОПУЛЯРНЫЕ ФУНКЦИИ -->
+        <section id="functions">
+            <h2><span class="num">6</span> Самые популярные функции NumPy</h2>
+
+            <h3>Создание массивов</h3>
+            <div class="method-grid">
+                <div class="method-card">
+                    <div class="name">np.array([...])</div>
+                    <div class="desc">Создать массив из списка</div>
+                    <div class="example">np.array([1, 2, 3])</div>
+                </div>
+                <div class="method-card">
+                    <div class="name">np.zeros(5)</div>
+                    <div class="desc">Массив из нулей</div>
+                    <div class="example">[0. 0. 0. 0. 0.]</div>
+                </div>
+                <div class="method-card">
+                    <div class="name">np.ones(5)</div>
+                    <div class="desc">Массив из единиц</div>
+                    <div class="example">[1. 1. 1. 1. 1.]</div>
+                </div>
+                <div class="method-card">
+                    <div class="name">np.arange(1, 10, 2)</div>
+                    <div class="desc">Числа от 1 до 9 с шагом 2</div>
+                    <div class="example">[1 3 5 7 9]</div>
+                </div>
+                <div class="method-card">
+                    <div class="name">np.linspace(0, 1, 5)</div>
+                    <div class="desc">5 чисел равномерно от 0 до 1</div>
+                    <div class="example">[0. 0.25 0.5 0.75 1.]</div>
+                </div>
+                <div class="method-card">
+                    <div class="name">np.random.randint(...)</div>
+                    <div class="desc">Случайные целые числа</div>
+                    <div class="example">np.random.randint(1, 101, 20)</div>
+                </div>
+            </div>
+
+            <h3>Агрегация (подсчёты)</h3>
+            <div class="method-grid">
+                <div class="method-card">
+                    <div class="name">arr.max() / np.max(arr)</div>
+                    <div class="desc">Максимальное значение</div>
+                    <div class="example">arr.max() → 100</div>
+                </div>
+                <div class="method-card">
+                    <div class="name">arr.min() / np.min(arr)</div>
+                    <div class="desc">Минимальное значение</div>
+                    <div class="example">arr.min() → 2</div>
+                </div>
+                <div class="method-card">
+                    <div class="name">arr.mean() / np.mean(arr)</div>
+                    <div class="desc">Среднее арифметическое</div>
+                    <div class="example">arr.mean() → 54.1</div>
+                </div>
+                <div class="method-card">
+                    <div class="name">arr.sum() / np.sum(arr)</div>
+                    <div class="desc">Сумма всех элементов</div>
+                    <div class="example">arr.sum() → 1082</div>
+                </div>
+                <div class="method-card">
+                    <div class="name">arr.std() / np.std(arr)</div>
+                    <div class="desc">Среднее квадратическое отклонение</div>
+                    <div class="example">arr.std()</div>
+                </div>
+                <div class="method-card">
+                    <div class="name">arr.argmax()</div>
+                    <div class="desc">Индекс максимального элемента</div>
+                    <div class="example">arr.argmax() → 11</div>
+                </div>
+            </div>
+
+            <h3>Сортировка и изменение</h3>
+            <div class="method-grid">
+                <div class="method-card">
+                    <div class="name">np.sort(arr)</div>
+                    <div class="desc">Новый отсортированный массив</div>
+                    <div class="example">np.sort(arr)</div>
+                </div>
+                <div class="method-card">
+                    <div class="name">arr.sort()</div>
+                    <div class="desc">Сортирует сам массив на месте</div>
+                    <div class="example">arr.sort()</div>
+                </div>
+                <div class="method-card">
+                    <div class="name">arr.reshape(4, 5)</div>
+                    <div class="desc">Меняет форму массива</div>
+                    <div class="example">из 20 элементов → 4×5</div>
+                </div>
+                <div class="method-card">
+                    <div class="name">arr.flatten()</div>
+                    <div class="desc">Превращает в одномерный</div>
+                    <div class="example">из матрицы → плоский массив</div>
+                </div>
+            </div>
+
+            <h3>Математика с массивами</h3>
+            <div class="code-block">
+a = np.array([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])
+b = np.array([<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>])
+
+a + b          <span class="comment"># [5 7 9]   — сложение</span>
+a - b          <span class="comment"># [-3 -3 -3] — вычитание</span>
+a * b          <span class="comment"># [4 10 18] — умножение</span>
+a / b          <span class="comment"># [0.25 0.4 0.5] — деление</span>
+a ** <span class="number">2</span>         <span class="comment"># [1 4 9]   — возведение в степень</span>
+np.sqrt(a)     <span class="comment"># квадратный корень</span>
+np.abs(a)      <span class="comment"># модуль числа</span>
+            </div>
+
+            <h3>Полезные проверки</h3>
+            <div class="code-block">
+arr.shape          <span class="comment"># форма массива, например (20,)</span>
+arr.dtype          <span class="comment"># тип данных (int64, float64...)</span>
+arr.size           <span class="comment"># общее количество элементов</span>
+arr.ndim            <span class="comment"># сколько измерений (1, 2, 3...)</span>
+            </div>
+        </section>
+
+        <!-- ИТОГ -->
+        <section>
+            <h2><span class="num">✓</span> Итоговый вывод для ответа на экзамене</h2>
+
+            <div class="card">
+                <p>
+                    <strong>NumPy</strong> — библиотека для быстрой работы с числами и массивами.
+                    Массив NumPy отличается от списка Python тем, что все элементы одного типа,
+                    операции выполняются сразу над всем массивом и работает значительно быстрее.
+                </p>
+                <p>
+                    <strong>Эмбеддинг</strong> — способ превратить текст (или другое) в вектор чисел
+                    фиксированной длины. Похожие по смыслу тексты получают похожие векторы.
+                    Это основа семантического поиска и RAG-систем.
+                </p>
+                <p>
+                    <code class="code-inline">np.random.randint(1, 101, size=20)</code> создаёт 20 случайных
+                    целых чисел от 1 до 100. Методы <code class="code-inline">.max()</code>,
+                    <code class="code-inline">.min()</code>, <code class="code-inline">.mean()</code>
+                    и функция <code class="code-inline">np.sort()</code> позволяют быстро анализировать массив.
+                </p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            МДК.01.02 «Разработка мобильных приложений с поддержкой ИИ» · Группа ИН-508<br>
+            Билет №5 · Подготовка к экзамену
+        </footer>
+
+    </div>
+</body>
+</html>
